@@ -15,6 +15,16 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'OPTIONS') {
 const KOMERCE_PAYMENT_API_KEY = 'ysNOb6DMpQeh7NsCN2wfvKy8lTRPFroo';
 const KOMERCE_PAYMENT_BASE_URL = 'https://api-sandbox.collaborator.komerce.id/user/api/v1';
 const PAYMENT_SANDBOX_MODE = true;
+const PAYMENT_GATEWAY_ENABLED = false;
+
+if (!PAYMENT_GATEWAY_ENABLED) {
+    http_response_code(503);
+    echo json_encode([
+        'ok' => false,
+        'message' => 'Payment Gateway Sandbox sedang dinonaktifkan. Gunakan pembayaran transfer manual.',
+    ], JSON_UNESCAPED_UNICODE);
+    exit;
+}
 
 const PRODUCT_CATALOG = [
     '4 Nozzle' => 365000,
