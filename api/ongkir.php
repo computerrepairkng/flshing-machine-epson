@@ -99,57 +99,57 @@ function callKomerceApi(string $method, string $url, array $postParams = []): ar
     return ['ok' => ($code >= 200 && $code < 300), 'code' => $code, 'body' => $decoded];
 }
 
-$action = $_GET['action'] ?? '';
-
-if ($action === 'search') {
-    $q = trim((string) ($_GET['q'] ?? ''));
-    if (mb_strlen($q) < 3) {
-        respondJson(400, ['ok' => false, 'message' => 'Masukkan minimal 3 huruf nama kecamatan atau kota.']);
-    }
-    if (mb_strlen($q) > 80) {
-        $q = mb_substr($q, 0, 80);
-    }
-
-    $cacheKey = 'search_v1_' . mb_strtolower($q);
-    $cached = getCached($cacheDir, $cacheKey, 86400 * 7);
+function fetchRegionList(string $cacheDir, string $cacheKey, string $endpoint, int $ttl = 86400 * 30): void {
+    $cached = getCached($cacheDir, $cacheKey, $ttl);
     if ($cached !== null) {
         respondJson(200, ['ok' => true, 'cached' => true, 'data' => $cached]);
     }
-
-    $url = BASE_API_URL . '/destination/domestic-destination?search=' . rawurlencode($q) . '&limit=10&offset=0';
-    $res = callKomerceApi('GET', $url);
-
+    $res = callKomerceApi('GET', BASE_API_URL . $endpoint);
     if (!$res['ok']) {
-        $apiMsg = $res['body']['meta']['message'] ?? ($res['message'] ?? 'Lokasi tidak ditemukan');
-        if ($res['code'] === 404) {
-            respondJson(200, ['ok' => true, 'data' => []]);
-        }
+        $apiMsg = $res['body']['meta']['message'] ?? ($res['message'] ?? 'Gagal memuat data wilayah.');
         respondJson(502, ['ok' => false, 'message' => $apiMsg]);
     }
-
     $items = $res['body']['data'] ?? [];
-    $cleaned = [];
-    foreach ($items as $item) {
-        $cleaned[] = [
-            'id' => (string) ($item['id'] ?? ''),
-            'label' => (string) ($item['label'] ?? ''),
-            'subdistrict' => (string) ($item['subdistrict_name'] ?? ''),
-            'district' => (string) ($item['district_name'] ?? ''),
-            'city' => (string) ($item['city_name'] ?? ''),
-            'province' => (string) ($item['province_name'] ?? ''),
-            'zip_code' => (string) ($item['zip_code'] ?? ''),
-        ];
-    }
+    usort($items, static fn(array $a, array $b): int => strcmp((string) ($a['name'] ?? ''), (string) ($b['name'] ?? '')));
+    setCached($cacheDir, $cacheKey, $items);
+    respondJson(200, ['ok' => true, 'cached' => false, 'data' => $items]);
+}
 
-    setCached($cacheDir, $cacheKey, $cleaned);
-    respondJson(200, ['ok' => true, 'cached' => false, 'data' => $cleaned]);
+$action = $_GET['action'] ?? '';
+
+if ($action === 'provinces') {
+    fetchRegionList($cacheDir, 'provinces_v1', '/destination/province');
+}
+
+if ($action === 'cities') {
+    $provinceId = trim((string) ($_GET['province_id'] ?? ''));
+    if (!preg_match('/^\d+$/', $provinceId)) {
+        respondJson(400, ['ok' => false, 'message' => 'ID provinsi tidak valid.']);
+    }
+    fetchRegionList($cacheDir, 'cities_v1_' . $provinceId, '/destination/city/' . $provinceId);
+}
+
+if ($action === 'districts') {
+    $cityId = trim((string) ($_GET['city_id'] ?? ''));
+    if (!preg_match('/^\d+$/', $cityId)) {
+        respondJson(400, ['ok' => false, 'message' => 'ID kota/kabupaten tidak valid.']);
+    }
+    fetchRegionList($cacheDir, 'districts_v1_' . $cityId, '/destination/district/' . $cityId);
+}
+
+if ($action === 'subdistricts') {
+    $districtId = trim((string) ($_GET['district_id'] ?? ''));
+    if (!preg_match('/^\d+$/', $districtId)) {
+        respondJson(400, ['ok' => false, 'message' => 'ID kecamatan tidak valid.']);
+    }
+    fetchRegionList($cacheDir, 'subdistricts_v1_' . $districtId, '/destination/sub-district/' . $districtId);
 }
 
 if ($action === 'cost') {
     $destId = trim((string) ($_GET['destination'] ?? ''));
     $weight = (int) ($_GET['weight'] ?? 500);
     if (!preg_match('/^\d+$/', $destId)) {
-        respondJson(400, ['ok' => false, 'message' => 'Pilih lokasi tujuan dari daftar pencarian.']);
+        respondJson(400, ['ok' => false, 'message' => 'Pilih desa/kelurahan tujuan terlebih dahulu.']);
     }
     if ($weight < 100) {
         $weight = 500;
