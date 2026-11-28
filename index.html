@@ -809,42 +809,71 @@
         <p class="text-gray-500">Isi form di bawah, lalu transfer sesuai nominal unik Anda</p>
       </div>
 
-      <!-- Info Pengiriman DFOD & Cek Ongkir (Sebelum Form CO) -->
+      <!-- Info Pengiriman DFOD & Cek Ongkir Otomatis (Sebelum Form CO) -->
       <div class="mb-8 bg-white border-2 border-blue-200 rounded-2xl p-5 sm:p-6 shadow-sm fade-up">
-        <div class="flex items-start gap-3.5">
+        <div class="flex items-start gap-3.5 mb-4">
           <div class="w-11 h-11 rounded-xl bg-blue-600 text-white flex items-center justify-center flex-shrink-0 shadow-md shadow-blue-600/25">
             <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
           </div>
           <div class="flex-1 min-w-0">
             <div class="flex flex-wrap items-center gap-2 mb-1">
-              <h3 class="font-extrabold text-gray-900 text-base">Pengiriman Sistem DFOD (SiCepat &amp; J&amp;T Express)</h3>
+              <h3 class="font-extrabold text-gray-900 text-base">Cek Ongkir &amp; Pengiriman DFOD</h3>
               <span class="bg-amber-100 text-amber-800 text-[11px] font-bold px-2.5 py-0.5 rounded-full">Harga di luar ongkos kirim</span>
             </div>
-            <p class="text-sm text-gray-600 mb-3">
-              Pembeli cukup transfer harga produk saja. <strong>Ongkos kirim (DFOD)</strong> dibayarkan langsung ke kurir <strong>SiCepat</strong> atau <strong>J&amp;T Express</strong> saat paket tiba di alamat Anda. Gunakan data berikut untuk cek ongkir:
+            <p class="text-sm text-gray-600">
+              Pembeli cukup transfer harga produk saja. <strong>Ongkos kirim (DFOD)</strong> dibayarkan langsung ke kurir <strong>SiCepat</strong> atau <strong>J&amp;T Express</strong> saat paket tiba.
             </p>
-            <div class="grid sm:grid-cols-2 gap-2 text-xs mb-3.5">
-              <div class="inline-flex items-center gap-2 bg-blue-50 border border-blue-200 text-gray-800 font-semibold px-3 py-2 rounded-lg">
-                <svg class="w-4 h-4 text-blue-600 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                <span>Asal: Kec. Kramatmulya, Kab. Kuningan</span>
-              </div>
-              <div class="inline-flex items-center gap-2 bg-blue-50 border border-blue-200 text-gray-800 font-semibold px-3 py-2 rounded-lg">
-                <svg class="w-4 h-4 text-blue-600 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
-                <span>Berat: 500 gram / unit (1 kg di kurir)</span>
-              </div>
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-2 text-xs mb-4">
+          <div class="inline-flex items-center gap-2 bg-blue-50 border border-blue-200 text-gray-800 font-semibold px-3 py-2 rounded-lg">
+            <svg class="w-4 h-4 text-blue-600 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            <span>Asal: Kec. Kramatmulya, Kab. Kuningan</span>
+          </div>
+          <div class="inline-flex items-center gap-2 bg-blue-50 border border-blue-200 text-gray-800 font-semibold px-3 py-2 rounded-lg">
+            <svg class="w-4 h-4 text-blue-600 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+            <span>Berat: <span id="cek-weight-label">500 gram / unit (1 kg di kurir)</span></span>
+          </div>
+        </div>
+
+        <!-- Live Cek Ongkir Widget -->
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+          <label for="ongkir-search-input" class="block text-xs font-bold text-gray-700 mb-2">
+            Cek Perkiraan Ongkir Tujuan Anda (SiCepat &amp; J&amp;T):
+          </label>
+          <div class="relative">
+            <div class="flex gap-2">
+              <input type="text" id="ongkir-search-input" autocomplete="off"
+                placeholder="Ketik kecamatan / kota tujuan (min. 3 huruf, misal: Bekasi)"
+                class="flex-1 min-w-0 bg-white border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition" />
+              <button type="button" id="ongkir-search-btn" onclick="triggerOngkirSearch()"
+                class="bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs px-4 py-2.5 rounded-xl transition flex-shrink-0">
+                Cek
+              </button>
             </div>
-            <div class="flex flex-wrap gap-2.5">
-              <a href="https://www.sicepat.com/" target="_blank" rel="noopener noreferrer"
-                 class="inline-flex items-center justify-center gap-2 bg-red-600 hover:bg-red-700 text-white font-bold text-xs px-4 py-2.5 rounded-xl transition shadow-sm">
-                <svg class="w-4 h-4 text-white flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-                Cek Ongkir SiCepat
-              </a>
-              <a href="https://www.jet.co.id/" target="_blank" rel="noopener noreferrer"
-                 class="inline-flex items-center justify-center gap-2 bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs px-4 py-2.5 rounded-xl transition shadow-sm">
-                <svg class="w-4 h-4 text-white flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-                Cek Ongkir J&amp;T Express
-              </a>
-            </div>
+            <!-- Dropdown Suggestions -->
+            <div id="ongkir-suggestions" class="hidden absolute left-0 right-0 mt-1.5 bg-white border border-gray-200 rounded-xl shadow-xl z-30 max-h-60 overflow-y-auto divide-y divide-gray-100"></div>
+          </div>
+
+          <!-- Selected Destination Pill -->
+          <div id="ongkir-selected-box" class="hidden mt-3 flex items-center justify-between gap-2 bg-blue-50 border border-blue-200 rounded-lg px-3 py-2 text-xs">
+            <span class="text-blue-900 font-semibold truncate" id="ongkir-selected-label"></span>
+            <button type="button" onclick="clearOngkirSelection()" class="text-blue-700 hover:text-red-600 font-bold px-1.5 flex-shrink-0" title="Ganti tujuan">✕</button>
+          </div>
+
+          <!-- Status / Loading / Error -->
+          <div id="ongkir-status" class="hidden mt-3 text-xs text-gray-600"></div>
+
+          <!-- Shipping Cost Results -->
+          <div id="ongkir-results" class="hidden mt-3 grid sm:grid-cols-2 gap-2.5"></div>
+
+          <!-- Manual Fallback Links -->
+          <div class="flex flex-wrap items-center gap-2 mt-3 pt-3 border-t border-slate-200 text-[11px] text-slate-500">
+            <span>Link resmi kurir:</span>
+            <a href="https://www.sicepat.com/" target="_blank" rel="noopener noreferrer" class="font-semibold text-red-600 hover:underline">SiCepat ↗</a>
+            <span>•</span>
+            <a href="https://www.jet.co.id/" target="_blank" rel="noopener noreferrer" class="font-semibold text-rose-600 hover:underline">J&amp;T Express ↗</a>
           </div>
         </div>
       </div>
@@ -1431,8 +1460,177 @@
       document.getElementById('sum-qty').textContent = qty;
       document.getElementById('sum-subtotal').textContent = formatRupiah(subtotal);
       document.getElementById('sum-weight').textContent = `${formatRupiah(totalGrams)} gr (terhitung ${courierKg} kg)`;
+      const cekWeightEl = document.getElementById('cek-weight-label');
+      if (cekWeightEl) {
+        cekWeightEl.textContent = `${formatRupiah(totalGrams)} gram (${courierKg} kg di kurir)`;
+      }
       document.getElementById('sum-unique').textContent = uniqueCode;
       document.getElementById('sum-total').textContent = formatRupiah(currentTotalAmount);
+
+      if (selectedDestination) {
+        fetchShippingCost(selectedDestination.id, totalGrams);
+      }
+    }
+
+    // Live Cek Ongkir (Komerce RajaOngkir via PHP Proxy)
+    let selectedDestination = null;
+    let selectedShippingRate = null;
+    let ongkirDebounce = null;
+
+    const ongkirInput = document.getElementById('ongkir-search-input');
+    const ongkirSuggestions = document.getElementById('ongkir-suggestions');
+
+    if (ongkirInput) {
+      ongkirInput.addEventListener('input', () => {
+        clearTimeout(ongkirDebounce);
+        const q = ongkirInput.value.trim();
+        if (q.length < 3) {
+          ongkirSuggestions.classList.add('hidden');
+          ongkirSuggestions.innerHTML = '';
+          return;
+        }
+        ongkirDebounce = setTimeout(() => searchDestinations(q), 450);
+      });
+
+      ongkirInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          triggerOngkirSearch();
+        }
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!ongkirSuggestions.contains(e.target) && e.target !== ongkirInput) {
+          ongkirSuggestions.classList.add('hidden');
+        }
+      });
+    }
+
+    function triggerOngkirSearch() {
+      const q = ongkirInput ? ongkirInput.value.trim() : '';
+      if (q.length < 3) {
+        showOngkirStatus('Ketik minimal 3 huruf nama kecamatan atau kota tujuan.', true);
+        return;
+      }
+      searchDestinations(q);
+    }
+
+    function showOngkirStatus(msg, isError = false) {
+      const el = document.getElementById('ongkir-status');
+      if (!el) return;
+      el.textContent = msg;
+      el.className = 'mt-3 text-xs ' + (isError ? 'text-red-600 font-medium' : 'text-gray-600');
+      el.classList.remove('hidden');
+    }
+
+    async function searchDestinations(query) {
+      showOngkirStatus('Mencari lokasi tujuan...');
+      try {
+        const res = await fetch(`api/ongkir.php?action=search&q=${encodeURIComponent(query)}`);
+        const json = await res.json();
+        if (!json.ok) {
+          showOngkirStatus(json.message || 'Gagal mencari lokasi.', true);
+          ongkirSuggestions.classList.add('hidden');
+          return;
+        }
+        const list = json.data || [];
+        if (list.length === 0) {
+          showOngkirStatus('Lokasi tidak ditemukan. Coba ketik nama kecamatan atau kota lain.', true);
+          ongkirSuggestions.classList.add('hidden');
+          return;
+        }
+        document.getElementById('ongkir-status').classList.add('hidden');
+        ongkirSuggestions.innerHTML = list.map((item, idx) => `
+          <button type="button" data-idx="${idx}" class="w-full text-left px-3.5 py-2.5 text-xs hover:bg-blue-50 transition flex flex-col">
+            <span class="font-semibold text-gray-900">${escapeHtml(item.label)}</span>
+          </button>
+        `).join('');
+        ongkirSuggestions.querySelectorAll('button').forEach((btn, idx) => {
+          btn.addEventListener('click', () => selectDestination(list[idx]));
+        });
+        ongkirSuggestions.classList.remove('hidden');
+      } catch (err) {
+        showOngkirStatus('Tidak dapat terhubung ke layanan cek ongkir. Silakan gunakan link resmi di bawah.', true);
+      }
+    }
+
+    function selectDestination(dest) {
+      selectedDestination = dest;
+      selectedShippingRate = null;
+      ongkirSuggestions.classList.add('hidden');
+      ongkirInput.value = dest.label;
+
+      document.getElementById('ongkir-selected-label').textContent = 'Tujuan: ' + dest.label;
+      document.getElementById('ongkir-selected-box').classList.remove('hidden');
+
+      const addrEl = document.getElementById('ord-address');
+      if (addrEl && !addrEl.value.trim()) {
+        addrEl.placeholder = `Jalan/RT/RW/No. Rumah — ${dest.label}`;
+      }
+
+      const qty = parseInt(document.getElementById('ord-qty').value) || 1;
+      fetchShippingCost(dest.id, qty * 500);
+    }
+
+    function clearOngkirSelection() {
+      selectedDestination = null;
+      selectedShippingRate = null;
+      ongkirInput.value = '';
+      document.getElementById('ongkir-selected-box').classList.add('hidden');
+      document.getElementById('ongkir-results').classList.add('hidden');
+      document.getElementById('ongkir-status').classList.add('hidden');
+    }
+
+    async function fetchShippingCost(destId, weightGrams) {
+      const resultsEl = document.getElementById('ongkir-results');
+      resultsEl.classList.add('hidden');
+      showOngkirStatus('Menghitung tarif SiCepat & J&T Express...');
+
+      try {
+        const res = await fetch(`api/ongkir.php?action=cost&destination=${encodeURIComponent(destId)}&weight=${encodeURIComponent(weightGrams)}`);
+        const json = await res.json();
+        if (!json.ok || !json.data || json.data.length === 0) {
+          showOngkirStatus(json.message || 'Tarif SiCepat/J&T untuk rute ini belum tersedia.', true);
+          return;
+        }
+        document.getElementById('ongkir-status').classList.add('hidden');
+        const rates = json.data;
+        resultsEl.innerHTML = rates.map((r, idx) => {
+          const isJnt = r.code === 'jnt';
+          const badgeClass = isJnt ? 'bg-rose-600' : 'bg-red-600';
+          const etdText = r.etd ? `Estimasi ${escapeHtml(r.etd)}` : 'Layanan Reguler';
+          return `
+            <button type="button" data-ridx="${idx}" class="ongkir-rate-card text-left bg-white border-2 border-gray-200 hover:border-blue-400 rounded-xl p-3 transition flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5 mb-0.5">
+                  <span class="${badgeClass} text-white text-[10px] font-bold px-2 py-0.5 rounded">${escapeHtml(r.code.toUpperCase())}</span>
+                  <span class="font-bold text-gray-900 text-xs truncate">${escapeHtml(r.service)}</span>
+                </div>
+                <p class="text-[11px] text-gray-500 truncate">${escapeHtml(r.description || r.name)} • ${etdText}</p>
+              </div>
+              <div class="text-right flex-shrink-0">
+                <p class="font-extrabold text-blue-600 text-sm">Rp ${formatRupiah(r.cost)}</p>
+                <p class="text-[10px] text-amber-700 font-semibold">DFOD</p>
+              </div>
+            </button>
+          `;
+        }).join('');
+
+        resultsEl.querySelectorAll('.ongkir-rate-card').forEach((card, idx) => {
+          card.addEventListener('click', () => {
+            resultsEl.querySelectorAll('.ongkir-rate-card').forEach(c => c.classList.remove('border-blue-600', 'bg-blue-50'));
+            card.classList.add('border-blue-600', 'bg-blue-50');
+            selectedShippingRate = rates[idx];
+          });
+        });
+        resultsEl.classList.remove('hidden');
+      } catch (err) {
+        showOngkirStatus('Gagal mengambil tarif ongkir. Gunakan link resmi kurir di bawah.', true);
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
     }
 
     function changeQty(delta) {
@@ -1473,11 +1671,15 @@
       document.getElementById('inv-bank-owner').textContent = account.owner;
       document.getElementById('inv-bank-number').textContent = account.number;
 
+      const courierSummary = selectedShippingRate
+        ? `${selectedShippingRate.name} ${selectedShippingRate.service} (Est. Ongkir Rp ${formatRupiah(selectedShippingRate.cost)} DFOD bayar di tempat)`
+        : 'SiCepat / J&T Express (DFOD — Ongkir bayar di tempat)';
+
       document.getElementById('inv-cust-name').textContent = name;
       document.getElementById('inv-cust-phone').textContent = phone;
       document.getElementById('inv-cust-address').textContent = address;
       document.getElementById('inv-cust-qty').textContent = `${qty}x Flushing Machine Epson — Tipe ${model}`;
-      document.getElementById('inv-cust-courier').textContent = 'SiCepat / J&T Express (DFOD — Ongkir bayar di tempat)';
+      document.getElementById('inv-cust-courier').textContent = courierSummary;
 
       const waMsg = [
         `Halo Admin, saya sudah membuat pesanan dengan detail berikut:`,
@@ -1486,7 +1688,7 @@
         `*Produk:* Flushing Machine Print Head Epson - Tipe ${model} (${qty}x)`,
         `*Total Transfer Produk:* Rp ${formatRupiah(currentTotalAmount)} (sudah termasuk kode unik ${uniqueCode})`,
         `*Metode Bayar:* ${account.name} (${account.number})`,
-        `*Pengiriman (DFOD):* SiCepat / J&T Express (Ongkir bayar di tempat saat paket tiba)`,
+        `*Pengiriman (DFOD):* ${courierSummary}`,
         ``,
         `*Data Pengiriman:*`,
         `Nama: ${name}`,
