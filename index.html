@@ -725,9 +725,19 @@
                 <h3 class="font-extrabold text-gray-900 text-base">Pengiriman Sistem DFOD (SiCepat &amp; J&amp;T Express)</h3>
                 <span class="bg-amber-100 text-amber-800 text-[11px] font-bold px-2.5 py-0.5 rounded-full">Harga di luar ongkos kirim</span>
               </div>
-              <p class="text-sm text-gray-600">
-                Pembeli cukup transfer harga produk saja. <strong>Ongkos kirim (DFOD)</strong> dibayarkan langsung ke kurir <strong>SiCepat</strong> atau <strong>J&amp;T Express</strong> saat paket tiba di alamat Anda. Untuk estimasi tarif ongkir, silakan cek melalui link resmi berikut:
+              <p class="text-sm text-gray-600 mb-3">
+                Pembeli cukup transfer harga produk saja. <strong>Ongkos kirim (DFOD)</strong> dibayarkan langsung ke kurir <strong>SiCepat</strong> atau <strong>J&amp;T Express</strong> saat paket tiba di alamat Anda. Gunakan data berikut untuk cek ongkir:
               </p>
+              <div class="flex flex-wrap gap-2 text-xs">
+                <span class="inline-flex items-center gap-1.5 bg-white border border-blue-200 text-gray-800 font-semibold px-3 py-1.5 rounded-lg">
+                  <svg class="w-4 h-4 text-blue-600 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                  Asal: Kec. Kramatmulya, Kab. Kuningan
+                </span>
+                <span class="inline-flex items-center gap-1.5 bg-white border border-blue-200 text-gray-800 font-semibold px-3 py-1.5 rounded-lg">
+                  <svg class="w-4 h-4 text-blue-600 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+                  Berat: 500 gram / unit (terhitung 1 kg di kurir)
+                </span>
+              </div>
             </div>
           </div>
           <div class="flex flex-wrap sm:flex-nowrap gap-2.5 flex-shrink-0">
@@ -907,9 +917,13 @@
                   </div>
                 </label>
               </div>
-              <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs text-slate-700">
-                <p><strong>Keterangan DFOD:</strong> Harga produk <strong>di luar ongkos kirim</strong>. Ongkos kirim dibayar langsung ke kurir saat paket tiba. Cek estimasi ongkir:</p>
-                <div class="flex flex-wrap gap-2 mt-2">
+              <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-xs text-slate-700">
+                <p><strong>Keterangan DFOD:</strong> Harga produk <strong>di luar ongkos kirim</strong>. Ongkos kirim dibayar langsung ke kurir saat paket tiba.</p>
+                <div class="mt-2 grid sm:grid-cols-2 gap-1.5 bg-white border border-slate-200 rounded-lg p-2.5">
+                  <p><span class="text-slate-500">Asal Kirim:</span> <strong>Kec. Kramatmulya, Kab. Kuningan</strong></p>
+                  <p><span class="text-slate-500">Berat Paket:</span> <strong id="ord-weight-info">500 gram (terhitung 1 kg di kurir)</strong></p>
+                </div>
+                <div class="flex flex-wrap gap-2 mt-2.5">
                   <a href="https://www.sicepat.com/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 bg-white border border-red-300 text-red-700 hover:bg-red-50 font-semibold px-3 py-1.5 rounded-lg transition">
                     Cek Ongkir SiCepat ↗
                   </a>
@@ -976,7 +990,11 @@
                 <span class="text-sm text-gray-700">Rp <span id="sum-subtotal">325.000</span></span>
               </div>
               <div class="flex justify-between items-center mb-2">
-                <span class="text-sm text-gray-500">Ongkos Kirim</span>
+                <span class="text-sm text-gray-500">Berat Paket</span>
+                <span class="text-sm font-medium text-gray-700" id="sum-weight">500 gr (terhitung 1 kg)</span>
+              </div>
+              <div class="flex justify-between items-center mb-2">
+                <span class="text-sm text-gray-500">Ongkos Kirim (Dari Kramatmulya, Kuningan)</span>
                 <span class="text-xs font-bold text-amber-700 bg-amber-100 px-2 py-0.5 rounded">DFOD (Bayar di Tempat)</span>
               </div>
               <div class="flex justify-between items-center mb-3">
@@ -1185,7 +1203,7 @@
             </span>
           </button>
           <div class="faq-answer hidden px-5 pb-5">
-            <p class="text-sm text-gray-600">Pesanan diproses dalam 1x24 jam setelah pembayaran produk dikonfirmasi. Pengiriman menggunakan sistem <strong>DFOD (ongkos kirim dibayar di tempat saat paket tiba)</strong> melalui kurir <strong>SiCepat</strong> atau <strong>J&amp;T Express</strong> dengan estimasi 2-5 hari kerja tergantung lokasi Anda. Untuk cek perkiraan tarif, gunakan link cek ongkir resmi <a href="https://www.sicepat.com/" target="_blank" rel="noopener noreferrer" class="text-blue-600 underline font-medium">SiCepat</a> atau <a href="https://www.jet.co.id/" target="_blank" rel="noopener noreferrer" class="text-blue-600 underline font-medium">J&amp;T Express</a>.</p>
+            <p class="text-sm text-gray-600">Pesanan diproses dalam 1x24 jam setelah pembayaran produk dikonfirmasi. Pengiriman berasal dari <strong>Kec. Kramatmulya, Kab. Kuningan</strong> dengan berat <strong>500 gram / unit</strong> (1 unit terhitung 1 kg di kurir), menggunakan sistem <strong>DFOD (ongkos kirim dibayar di tempat saat paket tiba)</strong> melalui kurir <strong>SiCepat</strong> atau <strong>J&amp;T Express</strong> (estimasi 2-5 hari kerja). Cek perkiraan ongkir di <a href="https://www.sicepat.com/" target="_blank" rel="noopener noreferrer" class="text-blue-600 underline font-medium">SiCepat</a> atau <a href="https://www.jet.co.id/" target="_blank" rel="noopener noreferrer" class="text-blue-600 underline font-medium">J&amp;T Express</a>.</p>
           </div>
         </div>
       </div>
@@ -1418,10 +1436,16 @@
       const subtotal = unitPrice * qty;
       currentTotalAmount = subtotal + uniqueCode;
 
+      const totalGrams = qty * 500;
+      const courierKg = Math.ceil(totalGrams / 1000);
+      const weightText = `${formatRupiah(totalGrams)} gram (terhitung ${courierKg} kg di kurir)`;
+
       document.getElementById('sum-model').textContent = 'Tipe ' + model;
       document.getElementById('sum-base').textContent = formatRupiah(unitPrice);
       document.getElementById('sum-qty').textContent = qty;
       document.getElementById('sum-subtotal').textContent = formatRupiah(subtotal);
+      document.getElementById('sum-weight').textContent = `${formatRupiah(totalGrams)} gr (terhitung ${courierKg} kg)`;
+      document.getElementById('ord-weight-info').textContent = weightText;
       document.getElementById('sum-unique').textContent = uniqueCode;
       document.getElementById('sum-total').textContent = formatRupiah(currentTotalAmount);
     }
