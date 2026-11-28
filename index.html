@@ -1500,7 +1500,8 @@
       });
 
       document.addEventListener('click', (e) => {
-        if (!ongkirSuggestions.contains(e.target) && e.target !== ongkirInput) {
+        const cekBtn = document.getElementById('ongkir-search-btn');
+        if (!ongkirSuggestions.contains(e.target) && e.target !== ongkirInput && e.target !== cekBtn) {
           ongkirSuggestions.classList.add('hidden');
         }
       });
@@ -1523,11 +1524,28 @@
       el.classList.remove('hidden');
     }
 
+    async function fetchOngkirJson(params) {
+      const candidates = (window.location.protocol === 'http:' || window.location.protocol === 'https:')
+        ? [`api/ongkir.php?${params}`, `https://printerpro.crkng.my.id/api/ongkir.php?${params}`]
+        : [`https://printerpro.crkng.my.id/api/ongkir.php?${params}`];
+
+      let lastErr = null;
+      for (const url of [...new Set(candidates)]) {
+        try {
+          const res = await fetch(url);
+          const text = await res.text();
+          return JSON.parse(text);
+        } catch (err) {
+          lastErr = err;
+        }
+      }
+      throw lastErr || new Error('Gagal terhubung');
+    }
+
     async function searchDestinations(query) {
       showOngkirStatus('Mencari lokasi tujuan...');
       try {
-        const res = await fetch(`api/ongkir.php?action=search&q=${encodeURIComponent(query)}`);
-        const json = await res.json();
+        const json = await fetchOngkirJson(`action=search&q=${encodeURIComponent(query)}`);
         if (!json.ok) {
           showOngkirStatus(json.message || 'Gagal mencari lokasi.', true);
           ongkirSuggestions.classList.add('hidden');
@@ -1539,7 +1557,7 @@
           ongkirSuggestions.classList.add('hidden');
           return;
         }
-        document.getElementById('ongkir-status').classList.add('hidden');
+        showOngkirStatus('Pilih kelurahan/kecamatan tujuan Anda dari daftar di bawah:');
         ongkirSuggestions.innerHTML = list.map((item, idx) => `
           <button type="button" data-idx="${idx}" class="w-full text-left px-3.5 py-2.5 text-xs hover:bg-blue-50 transition flex flex-col">
             <span class="font-semibold text-gray-900">${escapeHtml(item.label)}</span>
@@ -1587,8 +1605,7 @@
       showOngkirStatus('Menghitung tarif SiCepat & J&T Express...');
 
       try {
-        const res = await fetch(`api/ongkir.php?action=cost&destination=${encodeURIComponent(destId)}&weight=${encodeURIComponent(weightGrams)}`);
-        const json = await res.json();
+        const json = await fetchOngkirJson(`action=cost&destination=${encodeURIComponent(destId)}&weight=${encodeURIComponent(weightGrams)}`);
         if (!json.ok || !json.data || json.data.length === 0) {
           showOngkirStatus(json.message || 'Tarif SiCepat/J&T untuk rute ini belum tersedia.', true);
           return;

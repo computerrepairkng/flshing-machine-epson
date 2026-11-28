@@ -3,6 +3,14 @@ declare(strict_types=1);
 
 header('Content-Type: application/json; charset=utf-8');
 header('X-Content-Type-Options: nosniff');
+header('Access-Control-Allow-Origin: *');
+header('Access-Control-Allow-Methods: GET, OPTIONS');
+header('Access-Control-Allow-Headers: Content-Type');
+
+if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'OPTIONS') {
+    http_response_code(204);
+    exit;
+}
 
 const KOMERCE_API_KEY = 'sCUz3ULiXBnJ33qT9xnzw6xZCj6xp8db';
 const ORIGIN_SUBDISTRICT_ID = '16561'; // KARAMATMULYA, KRAMAT MULYA, KUNINGAN, JAWA BARAT (45553)
