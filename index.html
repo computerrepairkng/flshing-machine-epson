@@ -230,7 +230,8 @@
                 <p class="text-xl sm:text-2xl font-black text-white mt-0.5">Rp 475.000</p>
               </div>
             </div>
-            <p class="text-xs text-blue-100/80 mt-3">Sudah termasuk mesin flushing, selang, &amp; perlengkapan lengkap siap pakai</p>
+            <p class="text-xs text-blue-100/90 mt-3">Sudah termasuk mesin flushing, selang, &amp; perlengkapan lengkap siap pakai.</p>
+            <p class="text-[11px] text-amber-200 font-medium mt-1">📦 Harga di luar ongkos kirim — Pengiriman <strong>DFOD</strong> (SiCepat &amp; J&amp;T Express)</p>
           </div>
 
           <!-- CTA Buttons -->
@@ -711,6 +712,38 @@
           </div>
         </div>
       </div>
+
+      <!-- Info Pengiriman DFOD & Cek Ongkir -->
+      <div class="mt-10 bg-blue-50 border border-blue-200 rounded-2xl p-6 fade-up">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-5">
+          <div class="flex items-start gap-3.5">
+            <div class="w-11 h-11 rounded-xl bg-blue-600 text-white flex items-center justify-center flex-shrink-0 shadow-md shadow-blue-600/25">
+              <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
+            </div>
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-1">
+                <h3 class="font-extrabold text-gray-900 text-base">Pengiriman Sistem DFOD (SiCepat &amp; J&amp;T Express)</h3>
+                <span class="bg-amber-100 text-amber-800 text-[11px] font-bold px-2.5 py-0.5 rounded-full">Harga di luar ongkos kirim</span>
+              </div>
+              <p class="text-sm text-gray-600">
+                Pembeli cukup transfer harga produk saja. <strong>Ongkos kirim (DFOD)</strong> dibayarkan langsung ke kurir <strong>SiCepat</strong> atau <strong>J&amp;T Express</strong> saat paket tiba di alamat Anda. Untuk estimasi tarif ongkir, silakan cek melalui link resmi berikut:
+              </p>
+            </div>
+          </div>
+          <div class="flex flex-wrap sm:flex-nowrap gap-2.5 flex-shrink-0">
+            <a href="https://www.sicepat.com/" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center justify-center gap-2 bg-red-600 hover:bg-red-700 text-white font-bold text-xs px-4 py-3 rounded-xl transition shadow-sm whitespace-nowrap">
+              <svg class="w-4 h-4 text-white flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+              Cek Ongkir SiCepat
+            </a>
+            <a href="https://www.jet.co.id/" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center justify-center gap-2 bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs px-4 py-3 rounded-xl transition shadow-sm whitespace-nowrap">
+              <svg class="w-4 h-4 text-white flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+              Cek Ongkir J&amp;T Express
+            </a>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -849,6 +882,44 @@
               </div>
             </div>
 
+            <!-- Kurir Pengiriman (DFOD) -->
+            <div class="mb-5">
+              <label class="block text-sm font-semibold text-gray-700 mb-2">Kurir Pengiriman — DFOD <span class="text-red-500">*</span></label>
+              <div class="grid grid-cols-2 gap-3 mb-2.5">
+                <label class="cursor-pointer">
+                  <input type="radio" name="courier" value="SiCepat" class="hidden peer" checked />
+                  <div class="peer-checked:border-red-600 peer-checked:bg-red-50 peer-checked:shadow-sm border-2 border-gray-200 rounded-xl p-3 flex items-center justify-between transition hover:border-gray-400">
+                    <div>
+                      <p class="font-extrabold text-gray-900 text-sm">SiCepat</p>
+                      <p class="text-[11px] text-gray-600">DFOD (Bayar Ongkir di Tempat)</p>
+                    </div>
+                    <span class="bg-red-600 text-white text-[10px] font-bold px-2 py-0.5 rounded">DFOD</span>
+                  </div>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="courier" value="J&T Express" class="hidden peer" />
+                  <div class="peer-checked:border-rose-600 peer-checked:bg-rose-50 peer-checked:shadow-sm border-2 border-gray-200 rounded-xl p-3 flex items-center justify-between transition hover:border-gray-400">
+                    <div>
+                      <p class="font-extrabold text-gray-900 text-sm">J&amp;T Express</p>
+                      <p class="text-[11px] text-gray-600">DFOD (Bayar Ongkir di Tempat)</p>
+                    </div>
+                    <span class="bg-rose-600 text-white text-[10px] font-bold px-2 py-0.5 rounded">DFOD</span>
+                  </div>
+                </label>
+              </div>
+              <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs text-slate-700">
+                <p><strong>Keterangan DFOD:</strong> Harga produk <strong>di luar ongkos kirim</strong>. Ongkos kirim dibayar langsung ke kurir saat paket tiba. Cek estimasi ongkir:</p>
+                <div class="flex flex-wrap gap-2 mt-2">
+                  <a href="https://www.sicepat.com/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 bg-white border border-red-300 text-red-700 hover:bg-red-50 font-semibold px-3 py-1.5 rounded-lg transition">
+                    Cek Ongkir SiCepat ↗
+                  </a>
+                  <a href="https://www.jet.co.id/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 bg-white border border-rose-300 text-rose-700 hover:bg-rose-50 font-semibold px-3 py-1.5 rounded-lg transition">
+                    Cek Ongkir J&amp;T Express ↗
+                  </a>
+                </div>
+              </div>
+            </div>
+
             <!-- Metode Pembayaran -->
             <div class="mb-6">
               <label class="block text-sm font-semibold text-gray-700 mb-3">Metode Pembayaran <span class="text-red-500">*</span></label>
@@ -904,6 +975,10 @@
                 <span class="text-sm text-gray-500">Subtotal</span>
                 <span class="text-sm text-gray-700">Rp <span id="sum-subtotal">325.000</span></span>
               </div>
+              <div class="flex justify-between items-center mb-2">
+                <span class="text-sm text-gray-500">Ongkos Kirim</span>
+                <span class="text-xs font-bold text-amber-700 bg-amber-100 px-2 py-0.5 rounded">DFOD (Bayar di Tempat)</span>
+              </div>
               <div class="flex justify-between items-center mb-3">
                 <span class="text-sm text-gray-600 font-medium flex items-center gap-1.5">
                   Kode Unik
@@ -953,7 +1028,7 @@
             <div class="bg-blue-50 border-2 border-blue-200 rounded-2xl p-5 mb-5 text-center">
               <p class="text-xs font-semibold text-blue-700 uppercase tracking-wider mb-1">Total yang Harus Ditransfer</p>
               <div class="flex items-center justify-center gap-2">
-                <p class="text-3xl font-black text-blue-700" id="inv-total-display">Rp 300.000</p>
+                <p class="text-3xl font-black text-blue-700" id="inv-total-display">Rp 325.000</p>
                 <button type="button" onclick="copyText(currentTotalAmount.toString(), this)" class="text-xs bg-blue-600 hover:bg-blue-700 text-white px-3 py-1.5 rounded-lg font-semibold transition">
                   Salin Nominal
                 </button>
@@ -981,6 +1056,7 @@
               <p><span class="text-gray-400">WhatsApp:</span> <strong id="inv-cust-phone"></strong></p>
               <p><span class="text-gray-400">Alamat:</span> <span id="inv-cust-address"></span></p>
               <p><span class="text-gray-400">Pesanan:</span> <strong id="inv-cust-qty"></strong></p>
+              <p><span class="text-gray-400">Pengiriman:</span> <strong id="inv-cust-courier"></strong></p>
             </div>
 
             <div class="space-y-3">
@@ -1109,7 +1185,7 @@
             </span>
           </button>
           <div class="faq-answer hidden px-5 pb-5">
-            <p class="text-sm text-gray-600">Pesanan diproses dalam 1x24 jam setelah pembayaran dikonfirmasi. Estimasi pengiriman 2-5 hari kerja tergantung lokasi Anda. Kami menggunakan ekspedisi terpercaya dengan nomor resi yang bisa dilacak.</p>
+            <p class="text-sm text-gray-600">Pesanan diproses dalam 1x24 jam setelah pembayaran produk dikonfirmasi. Pengiriman menggunakan sistem <strong>DFOD (ongkos kirim dibayar di tempat saat paket tiba)</strong> melalui kurir <strong>SiCepat</strong> atau <strong>J&amp;T Express</strong> dengan estimasi 2-5 hari kerja tergantung lokasi Anda. Untuk cek perkiraan tarif, gunakan link cek ongkir resmi <a href="https://www.sicepat.com/" target="_blank" rel="noopener noreferrer" class="text-blue-600 underline font-medium">SiCepat</a> atau <a href="https://www.jet.co.id/" target="_blank" rel="noopener noreferrer" class="text-blue-600 underline font-medium">J&amp;T Express</a>.</p>
           </div>
         </div>
       </div>
@@ -1365,6 +1441,8 @@
       const phone = document.getElementById('ord-phone').value.trim();
       const address = document.getElementById('ord-address').value.trim();
       const qty = parseInt(document.getElementById('ord-qty').value) || 1;
+      const courierEl = document.querySelector('input[name="courier"]:checked');
+      const courier = courierEl ? courierEl.value : 'SiCepat';
       const paymentEl = document.querySelector('input[name="payment"]:checked');
       const paymentMethod = paymentEl ? paymentEl.value : 'DANA';
       const errBox = document.getElementById('form-error');
@@ -1392,14 +1470,16 @@
       document.getElementById('inv-cust-phone').textContent = phone;
       document.getElementById('inv-cust-address').textContent = address;
       document.getElementById('inv-cust-qty').textContent = `${qty}x Flushing Machine Epson — Tipe ${model}`;
+      document.getElementById('inv-cust-courier').textContent = `${courier} (DFOD — Ongkir bayar di tempat)`;
 
       const waMsg = [
         `Halo Admin, saya sudah membuat pesanan dengan detail berikut:`,
         ``,
         `*No. Invoice:* ${invNo}`,
         `*Produk:* Flushing Machine Print Head Epson - Tipe ${model} (${qty}x)`,
-        `*Total Transfer:* Rp ${formatRupiah(currentTotalAmount)} (sudah termasuk kode unik ${uniqueCode})`,
+        `*Total Transfer Produk:* Rp ${formatRupiah(currentTotalAmount)} (sudah termasuk kode unik ${uniqueCode})`,
         `*Metode Bayar:* ${account.name} (${account.number})`,
+        `*Kurir (DFOD):* ${courier} (Ongkir bayar di tempat saat paket tiba)`,
         ``,
         `*Data Pengiriman:*`,
         `Nama: ${name}`,
