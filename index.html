@@ -892,48 +892,6 @@
               </div>
             </div>
 
-            <!-- Kurir Pengiriman (DFOD) -->
-            <div class="mb-5">
-              <label class="block text-sm font-semibold text-gray-700 mb-2">Kurir Pengiriman — DFOD <span class="text-red-500">*</span></label>
-              <div class="grid grid-cols-2 gap-3 mb-2.5">
-                <label class="cursor-pointer">
-                  <input type="radio" name="courier" value="SiCepat" class="hidden peer" checked />
-                  <div class="peer-checked:border-red-600 peer-checked:bg-red-50 peer-checked:shadow-sm border-2 border-gray-200 rounded-xl p-3 flex items-center justify-between transition hover:border-gray-400">
-                    <div>
-                      <p class="font-extrabold text-gray-900 text-sm">SiCepat</p>
-                      <p class="text-[11px] text-gray-600">DFOD (Bayar Ongkir di Tempat)</p>
-                    </div>
-                    <span class="bg-red-600 text-white text-[10px] font-bold px-2 py-0.5 rounded">DFOD</span>
-                  </div>
-                </label>
-                <label class="cursor-pointer">
-                  <input type="radio" name="courier" value="J&T Express" class="hidden peer" />
-                  <div class="peer-checked:border-rose-600 peer-checked:bg-rose-50 peer-checked:shadow-sm border-2 border-gray-200 rounded-xl p-3 flex items-center justify-between transition hover:border-gray-400">
-                    <div>
-                      <p class="font-extrabold text-gray-900 text-sm">J&amp;T Express</p>
-                      <p class="text-[11px] text-gray-600">DFOD (Bayar Ongkir di Tempat)</p>
-                    </div>
-                    <span class="bg-rose-600 text-white text-[10px] font-bold px-2 py-0.5 rounded">DFOD</span>
-                  </div>
-                </label>
-              </div>
-              <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-xs text-slate-700">
-                <p><strong>Keterangan DFOD:</strong> Harga produk <strong>di luar ongkos kirim</strong>. Ongkos kirim dibayar langsung ke kurir saat paket tiba.</p>
-                <div class="mt-2 grid sm:grid-cols-2 gap-1.5 bg-white border border-slate-200 rounded-lg p-2.5">
-                  <p><span class="text-slate-500">Asal Kirim:</span> <strong>Kec. Kramatmulya, Kab. Kuningan</strong></p>
-                  <p><span class="text-slate-500">Berat Paket:</span> <strong id="ord-weight-info">500 gram (terhitung 1 kg di kurir)</strong></p>
-                </div>
-                <div class="flex flex-wrap gap-2 mt-2.5">
-                  <a href="https://www.sicepat.com/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 bg-white border border-red-300 text-red-700 hover:bg-red-50 font-semibold px-3 py-1.5 rounded-lg transition">
-                    Cek Ongkir SiCepat ↗
-                  </a>
-                  <a href="https://www.jet.co.id/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 bg-white border border-rose-300 text-rose-700 hover:bg-rose-50 font-semibold px-3 py-1.5 rounded-lg transition">
-                    Cek Ongkir J&amp;T Express ↗
-                  </a>
-                </div>
-              </div>
-            </div>
-
             <!-- Metode Pembayaran -->
             <div class="mb-6">
               <label class="block text-sm font-semibold text-gray-700 mb-3">Metode Pembayaran <span class="text-red-500">*</span></label>
@@ -1438,14 +1396,12 @@
 
       const totalGrams = qty * 500;
       const courierKg = Math.ceil(totalGrams / 1000);
-      const weightText = `${formatRupiah(totalGrams)} gram (terhitung ${courierKg} kg di kurir)`;
 
       document.getElementById('sum-model').textContent = 'Tipe ' + model;
       document.getElementById('sum-base').textContent = formatRupiah(unitPrice);
       document.getElementById('sum-qty').textContent = qty;
       document.getElementById('sum-subtotal').textContent = formatRupiah(subtotal);
       document.getElementById('sum-weight').textContent = `${formatRupiah(totalGrams)} gr (terhitung ${courierKg} kg)`;
-      document.getElementById('ord-weight-info').textContent = weightText;
       document.getElementById('sum-unique').textContent = uniqueCode;
       document.getElementById('sum-total').textContent = formatRupiah(currentTotalAmount);
     }
@@ -1465,8 +1421,6 @@
       const phone = document.getElementById('ord-phone').value.trim();
       const address = document.getElementById('ord-address').value.trim();
       const qty = parseInt(document.getElementById('ord-qty').value) || 1;
-      const courierEl = document.querySelector('input[name="courier"]:checked');
-      const courier = courierEl ? courierEl.value : 'SiCepat';
       const paymentEl = document.querySelector('input[name="payment"]:checked');
       const paymentMethod = paymentEl ? paymentEl.value : 'DANA';
       const errBox = document.getElementById('form-error');
@@ -1494,7 +1448,7 @@
       document.getElementById('inv-cust-phone').textContent = phone;
       document.getElementById('inv-cust-address').textContent = address;
       document.getElementById('inv-cust-qty').textContent = `${qty}x Flushing Machine Epson — Tipe ${model}`;
-      document.getElementById('inv-cust-courier').textContent = `${courier} (DFOD — Ongkir bayar di tempat)`;
+      document.getElementById('inv-cust-courier').textContent = 'SiCepat / J&T Express (DFOD — Ongkir bayar di tempat)';
 
       const waMsg = [
         `Halo Admin, saya sudah membuat pesanan dengan detail berikut:`,
@@ -1503,7 +1457,7 @@
         `*Produk:* Flushing Machine Print Head Epson - Tipe ${model} (${qty}x)`,
         `*Total Transfer Produk:* Rp ${formatRupiah(currentTotalAmount)} (sudah termasuk kode unik ${uniqueCode})`,
         `*Metode Bayar:* ${account.name} (${account.number})`,
-        `*Kurir (DFOD):* ${courier} (Ongkir bayar di tempat saat paket tiba)`,
+        `*Pengiriman (DFOD):* SiCepat / J&T Express (Ongkir bayar di tempat saat paket tiba)`,
         ``,
         `*Data Pengiriman:*`,
         `Nama: ${name}`,
