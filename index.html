@@ -1031,14 +1031,13 @@
             </div>
 
             <div class="bg-blue-50 border-2 border-blue-200 rounded-2xl p-5 mb-5 text-center">
-              <p class="text-xs font-semibold text-blue-700 uppercase tracking-wider mb-1">Total Bayar (Item + Ongkir + Kode Unik)</p>
+              <p class="text-xs font-semibold text-blue-700 uppercase tracking-wider mb-1">Total Bayar</p>
               <div class="flex items-center justify-center gap-2 flex-wrap">
                 <p class="text-3xl font-black text-blue-700" id="inv-total-display">Rp 365.000</p>
                 <button type="button" onclick="copyText(currentTotalAmount.toString(), this)" class="text-xs bg-blue-600 hover:bg-blue-700 text-white px-3 py-1.5 rounded-lg font-semibold transition">
                   Salin Nominal
                 </button>
               </div>
-              <p class="text-xs text-blue-800 mt-2" id="inv-breakdown-display"></p>
             </div>
 
             <div class="bg-gray-50 border border-gray-200 rounded-2xl p-5 mb-5">
@@ -1656,8 +1655,6 @@
 
       document.getElementById('inv-number').textContent = invNo;
       document.getElementById('inv-total-display').textContent = 'Rp ' + formatRupiah(currentTotalAmount);
-      document.getElementById('inv-breakdown-display').textContent =
-        `Harga Item Rp ${formatRupiah(itemSubtotal)} + Ongkir Rp ${formatRupiah(shippingCost)} + Kode Unik Rp ${uniqueCode}`;
       document.getElementById('inv-bank-name').textContent = account.name;
       document.getElementById('inv-bank-owner').textContent = account.owner;
       document.getElementById('inv-bank-number').textContent = account.number;
