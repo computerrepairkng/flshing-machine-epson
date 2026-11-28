@@ -802,25 +802,22 @@
   <section id="order-form" class="py-16 md:py-24 bg-gradient-to-b from-blue-50 to-white">
     <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center mb-10 fade-up">
-        <span class="text-blue-600 font-semibold text-sm uppercase tracking-wider">Form Checkout</span>
-        <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-gray-900 mt-3 mb-4">
+        <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-gray-900">
           Order Sekarang
         </h2>
-        <p class="text-gray-500">Lengkapi data &amp; alamat tujuan, ongkos kirim otomatis dihitung ke total bayar</p>
       </div>
 
       <div class="bg-white rounded-3xl border border-gray-200 shadow-xl overflow-hidden fade-up">
         <!-- Form Header -->
         <div class="bg-gradient-to-r from-blue-600 to-blue-700 p-5 text-center">
           <p class="text-white font-bold text-lg">Flushing Machine Print Head Epson</p>
-          <p class="text-blue-100 text-xs mt-1">Dikirim dari Kec. Kramatmulya, Kab. Kuningan • Berat 500 gr / unit</p>
         </div>
 
         <div class="p-5 sm:p-8">
           <form id="orderForm" onsubmit="return false;">
             <!-- 1. Pilih Tipe Model -->
             <div class="mb-5">
-              <label class="block text-sm font-semibold text-gray-700 mb-3">Pilih Model / Tipe <span class="text-red-500">*</span></label>
+              <label class="block text-sm font-semibold text-gray-700 mb-3">Pilih Model</label>
               <div class="grid grid-cols-2 gap-3">
                 <label class="cursor-pointer">
                   <input type="radio" name="model" value="4 Nozzle" class="hidden peer" checked onchange="updateOrderSummary()" />
@@ -877,9 +874,8 @@
 
             <!-- 4. Alamat Tujuan Lengkap (Cascade Wilayah) -->
             <div class="mb-5 bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5">
-              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div class="mb-3">
                 <label class="text-sm font-bold text-gray-800">Alamat Pengiriman &amp; Cek Ongkir <span class="text-red-500">*</span></label>
-                <span class="text-[11px] font-semibold text-blue-700 bg-blue-100 px-2.5 py-0.5 rounded-full">Asal: Kramatmulya, Kuningan</span>
               </div>
 
               <div class="grid sm:grid-cols-2 gap-3 mb-3">
@@ -930,50 +926,21 @@
               <div id="shipping-rates-box" class="hidden grid sm:grid-cols-2 gap-2.5 mt-2"></div>
             </div>
 
-            <!-- 6. Metode Pembayaran -->
+            <!-- 6. Metode Pembayaran (Komerce Payment API - Sandbox) -->
             <div class="mb-6">
-              <label class="block text-sm font-semibold text-gray-700 mb-3">Metode Pembayaran <span class="text-red-500">*</span></label>
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3">
-                <label class="payment-option cursor-pointer">
-                  <input type="radio" name="payment" value="DANA" class="hidden peer" checked />
-                  <div class="peer-checked:border-blue-600 peer-checked:bg-blue-50 peer-checked:shadow-md border-2 border-gray-200 rounded-xl p-3 flex sm:block items-center gap-3.5 text-left sm:text-center transition hover:border-gray-400">
-                    <div class="w-11 h-11 bg-blue-600 rounded-xl flex items-center justify-center sm:mx-auto sm:mb-2 flex-shrink-0 shadow-sm">
-                      <span class="text-white font-black text-xs tracking-wide">DANA</span>
-                    </div>
-                    <div class="min-w-0">
-                      <p class="text-xs font-bold text-gray-800">DANA</p>
-                      <p class="text-xs sm:text-[11px] font-mono text-gray-600 font-semibold mt-0.5 break-all">085122299921</p>
-                    </div>
-                  </div>
-                </label>
-                <label class="payment-option cursor-pointer">
-                  <input type="radio" name="payment" value="BRI" class="hidden peer" />
-                  <div class="peer-checked:border-blue-600 peer-checked:bg-blue-50 peer-checked:shadow-md border-2 border-gray-200 rounded-xl p-3 flex sm:block items-center gap-3.5 text-left sm:text-center transition hover:border-gray-400">
-                    <div class="w-11 h-11 bg-blue-900 rounded-xl flex items-center justify-center sm:mx-auto sm:mb-2 flex-shrink-0 shadow-sm">
-                      <span class="text-white font-black text-xs tracking-wide">BRI</span>
-                    </div>
-                    <div class="min-w-0">
-                      <p class="text-xs font-bold text-gray-800">BRI a/n Andrian Kristianto</p>
-                      <p class="text-xs sm:text-[11px] font-mono text-gray-600 font-semibold mt-0.5 break-all">013301035583507</p>
-                    </div>
-                  </div>
-                </label>
-                <label class="payment-option cursor-pointer">
-                  <input type="radio" name="payment" value="SeaBank" class="hidden peer" />
-                  <div class="peer-checked:border-blue-600 peer-checked:bg-blue-50 peer-checked:shadow-md border-2 border-gray-200 rounded-xl p-3 flex sm:block items-center gap-3.5 text-left sm:text-center transition hover:border-gray-400">
-                    <div class="w-11 h-11 bg-teal-600 rounded-xl flex items-center justify-center sm:mx-auto sm:mb-2 flex-shrink-0 shadow-sm">
-                      <span class="text-white font-black text-[9px] leading-tight text-center">SEA<br>BANK</span>
-                    </div>
-                    <div class="min-w-0">
-                      <p class="text-xs font-bold text-gray-800">SeaBank</p>
-                      <p class="text-xs sm:text-[11px] font-mono text-gray-600 font-semibold mt-0.5 break-all">901770536382</p>
-                    </div>
-                  </div>
-                </label>
+              <div class="flex items-center justify-between gap-2 mb-3 flex-wrap">
+                <label class="block text-sm font-semibold text-gray-700">Metode Pembayaran <span class="text-red-500">*</span></label>
+                <span class="inline-flex items-center gap-1 bg-amber-100 text-amber-800 border border-amber-300 text-[10px] font-bold px-2.5 py-0.5 rounded-full">
+                  Payment Gateway • Sandbox
+                </span>
               </div>
+              <div id="payment-methods-status" class="rounded-xl p-3 text-xs bg-blue-50 border border-blue-200 text-blue-700 font-medium mb-2">
+                Memuat metode pembayaran QRIS &amp; Virtual Account...
+              </div>
+              <div id="payment-methods-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
             </div>
 
-            <!-- 7. Price Summary (Harga Item + Ongkir + Kode Unik = Total Bayar) -->
+            <!-- 7. Price Summary (Harga Item + Ongkir = Total Bayar) -->
             <div class="bg-gray-50 rounded-2xl p-5 mb-6 border border-gray-200">
               <div class="flex justify-between items-center gap-3 mb-2">
                 <span class="text-sm text-gray-500">Model &amp; Jumlah</span>
@@ -983,35 +950,28 @@
                 <span class="text-sm text-gray-600 font-medium">Harga Item</span>
                 <span class="text-sm font-bold text-gray-900">Rp <span id="sum-subtotal">365.000</span></span>
               </div>
-              <div class="flex justify-between items-center gap-3 mb-2">
+              <div class="flex justify-between items-center gap-3 mb-3">
                 <span class="text-sm text-gray-600 font-medium">Ongkir (<span id="sum-courier-label">Belum dipilih</span>)</span>
                 <span class="text-sm font-bold text-gray-900 text-right" id="sum-ongkir">Pilih tujuan dulu</span>
-              </div>
-              <div class="flex justify-between items-center gap-3 mb-3">
-                <span class="text-sm text-gray-600 font-medium flex items-center gap-1.5">
-                  Kode Unik
-                  <span class="inline-flex items-center justify-center w-4 h-4 bg-blue-600 rounded-full text-[10px] text-white font-bold cursor-help shadow-sm" title="Kode unik digunakan untuk memverifikasi pembayaran Anda. Angka ini ditambahkan ke total transfer.">?</span>
-                </span>
-                <span class="text-sm text-blue-600 font-bold">+ Rp <span id="sum-unique">0</span></span>
               </div>
               <div class="border-t border-gray-200 pt-3">
                 <div class="flex justify-between items-center gap-3">
                   <div>
                     <span class="font-extrabold text-gray-900 block">Total Bayar</span>
-                    <span class="text-[11px] text-gray-500">Harga Item + Ongkir + Kode Unik</span>
+                    <span class="text-[11px] text-gray-500">Harga Item + Ongkir</span>
                   </div>
                   <span class="text-xl sm:text-2xl font-black text-blue-600 text-right">Rp <span id="sum-total">365.000</span></span>
                 </div>
               </div>
             </div>
 
-            <!-- Important note -->
-            <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 mb-6">
+            <!-- Payment info note -->
+            <div class="bg-blue-50 border border-blue-200 rounded-xl p-4 mb-6">
               <div class="flex gap-3">
-                <span class="text-xl">⚠️</span>
+                <span class="text-xl">🔒</span>
                 <div>
-                  <p class="text-sm font-semibold text-amber-800">Penting!</p>
-                  <p class="text-xs text-amber-700 mt-1">Transfer <strong>TEPAT</strong> sesuai nominal <strong>Total Bayar</strong> di atas (sudah termasuk Harga Item + Ongkir + Kode Unik) agar pesanan langsung diproses.</p>
+                  <p class="text-sm font-semibold text-blue-900">Pembayaran Otomatis (Sandbox Mode)</p>
+                  <p class="text-xs text-blue-700 mt-1">Nomor Virtual Account atau kode QRIS akan dibuat otomatis sesuai <strong>Total Bayar (Harga Item + Ongkir)</strong> dan status pembayaran terverifikasi otomatis.</p>
                 </div>
               </div>
             </div>
@@ -1021,43 +981,66 @@
 
             <!-- Submit Button -->
             <button type="button" onclick="submitOrder()" id="btn-submit"
-              class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 rounded-xl text-base transition-all shadow-lg shadow-blue-600/30 text-center">
+              class="w-full bg-blue-600 hover:bg-blue-700 disabled:opacity-60 disabled:cursor-not-allowed text-white font-bold py-4 rounded-xl text-base transition-all shadow-lg shadow-blue-600/30 text-center">
               BUAT PESANAN
             </button>
           </form>
 
-          <!-- Invoice / Transfer Instruction View (shown after submit) -->
+          <!-- Invoice / Payment Gateway View (shown after submit) -->
           <div id="order-invoice" class="hidden">
             <div class="text-center mb-6">
               <div class="w-14 h-14 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-3 text-2xl">✓</div>
-              <h3 class="text-xl font-extrabold text-gray-900">Pesanan Berhasil Dibuat!</h3>
+              <div class="inline-flex items-center gap-1.5 bg-amber-100 text-amber-800 border border-amber-300 text-[11px] font-bold px-3 py-0.5 rounded-full mb-2">
+                SANDBOX TEST MODE
+              </div>
+              <h3 class="text-xl font-extrabold text-gray-900">Tagihan Pembayaran Dibuat!</h3>
               <p class="text-xs text-gray-500 mt-1">No. Invoice: <span id="inv-number" class="font-mono font-bold text-gray-800"></span></p>
+              <p class="text-[11px] text-gray-400 mt-0.5">ID Pembayaran: <span id="inv-payment-id" class="font-mono font-semibold text-gray-600"></span></p>
             </div>
 
             <div class="bg-blue-50 border-2 border-blue-200 rounded-2xl p-5 mb-5 text-center">
-              <p class="text-xs font-semibold text-blue-700 uppercase tracking-wider mb-1">Total Bayar (Item + Ongkir + Kode Unik)</p>
-              <div class="flex items-center justify-center gap-2 flex-wrap">
-                <p class="text-3xl font-black text-blue-700" id="inv-total-display">Rp 365.000</p>
-                <button type="button" onclick="copyText(currentTotalAmount.toString(), this)" class="text-xs bg-blue-600 hover:bg-blue-700 text-white px-3 py-1.5 rounded-lg font-semibold transition">
-                  Salin Nominal
-                </button>
+              <div class="flex items-center justify-center gap-2 mb-2">
+                <span class="text-xs font-semibold text-blue-700 uppercase tracking-wider">Status:</span>
+                <span id="inv-status-badge" class="bg-amber-100 text-amber-800 border border-amber-300 text-[11px] font-bold px-2.5 py-0.5 rounded-full">PENDING</span>
               </div>
-              <p class="text-xs text-blue-800 mt-2" id="inv-breakdown-display"></p>
+              <p class="text-xs font-semibold text-blue-700 uppercase tracking-wider mb-1">Total Bayar</p>
+              <p class="text-3xl font-black text-blue-700" id="inv-total-display">Rp 365.000</p>
+              <p class="text-[11px] text-blue-600 mt-2" id="inv-expired-display"></p>
             </div>
 
-            <div class="bg-gray-50 border border-gray-200 rounded-2xl p-5 mb-5">
-              <p class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">Rekening Tujuan Transfer</p>
+            <!-- VA Detail Box -->
+            <div id="inv-va-box" class="hidden bg-gray-50 border border-gray-200 rounded-2xl p-5 mb-5">
+              <p class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">Nomor Virtual Account</p>
               <div class="flex items-center justify-between gap-3 flex-wrap">
                 <div>
                   <p class="font-bold text-gray-900 text-base" id="inv-bank-name"></p>
-                  <p class="text-xs text-gray-500" id="inv-bank-owner"></p>
-                  <p class="font-mono font-bold text-lg text-blue-600 mt-0.5" id="inv-bank-number"></p>
+                  <p class="text-xs text-gray-500" id="inv-bank-owner">Pembayaran Otomatis Komerce</p>
+                  <p class="font-mono font-bold text-xl text-blue-600 mt-1 select-all" id="inv-bank-number"></p>
                 </div>
                 <button type="button" onclick="copyText(document.getElementById('inv-bank-number').textContent, this)" class="bg-white border border-gray-300 hover:bg-gray-100 text-gray-800 text-xs font-semibold px-4 py-2 rounded-xl transition shadow-sm">
-                  📋 Salin Rekening
+                  📋 Salin Nomor VA
                 </button>
               </div>
             </div>
+
+            <!-- QRIS Detail Box -->
+            <div id="inv-qris-box" class="hidden bg-gray-50 border border-gray-200 rounded-2xl p-5 mb-5 text-center">
+              <p class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3">Scan Kode QRIS (Sandbox)</p>
+              <img id="inv-qris-img" src="" alt="Kode QRIS Pembayaran" class="w-48 h-48 mx-auto rounded-xl border border-gray-200 bg-white p-2 shadow-sm mb-3" />
+              <p class="text-[11px] font-mono text-gray-500 break-all bg-white border border-gray-200 rounded-lg p-2" id="inv-qris-string"></p>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-2.5 mb-5">
+              <button type="button" onclick="checkPaymentStatus()" id="btn-check-status"
+                class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-xl text-xs sm:text-sm transition shadow-sm">
+                🔄 Cek Status Pembayaran
+              </button>
+              <a id="inv-payment-url" href="#" target="_blank"
+                class="hidden flex-1 bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-4 rounded-xl text-xs sm:text-sm transition shadow-sm text-center">
+                Buka Halaman Bayar Komerce ↗
+              </a>
+            </div>
+            <p id="inv-status-note" class="hidden text-center text-xs mb-4 font-medium"></p>
 
             <div class="border border-gray-200 rounded-2xl p-4 mb-6 text-xs text-gray-600 space-y-1.5">
               <p class="font-bold text-gray-800 mb-2">Ringkasan Pengiriman:</p>
@@ -1068,72 +1051,12 @@
               <p><span class="text-gray-400">Kurir:</span> <strong id="inv-cust-courier"></strong></p>
             </div>
 
-            <div class="space-y-3">
-              <a id="inv-wa-link" href="#" target="_blank"
-                class="w-full bg-green-500 hover:bg-green-600 text-white font-bold py-4 rounded-xl text-base transition-all shadow-lg shadow-green-500/30 flex items-center justify-center gap-2">
-                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-                KONFIRMASI TRANSFER VIA WHATSAPP
-              </a>
+            <div>
               <button type="button" onclick="editOrder()" class="w-full bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold py-3 rounded-xl text-sm transition">
                 ← Ubah Data Pesanan
               </button>
             </div>
           </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== PAYMENT METHODS ===== -->
-  <section class="py-16 md:py-24 bg-gradient-to-b from-gray-50 to-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center mb-14 fade-up">
-        <span class="text-blue-600 font-semibold text-sm uppercase tracking-wider">Metode Pembayaran</span>
-        <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-gray-900 mt-3 mb-4">
-          Bayar dengan Mudah
-        </h2>
-        <p class="text-gray-500 max-w-2xl mx-auto">Pilih metode pembayaran yang paling nyaman untuk Anda</p>
-      </div>
-
-      <div class="grid sm:grid-cols-3 gap-6 max-w-3xl mx-auto fade-up">
-        <!-- DANA -->
-        <div class="bg-white rounded-2xl p-6 border border-gray-200 shadow-sm text-center hover:shadow-md transition-shadow">
-          <div class="w-16 h-16 bg-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-md shadow-blue-600/20">
-            <span class="text-white font-black text-lg">DANA</span>
-          </div>
-          <h3 class="font-bold text-gray-900 mb-1">DANA</h3>
-          <p class="text-blue-700 font-mono font-bold text-sm bg-blue-50 border border-blue-200 rounded-lg py-2 px-3 select-all mb-2">085122299921</p>
-          <button type="button" onclick="copyText('085122299921', this)" class="text-xs font-semibold text-blue-600 hover:text-blue-800 underline">Salin Nomor</button>
-        </div>
-
-        <!-- BRI -->
-        <div class="bg-white rounded-2xl p-6 border border-gray-200 shadow-sm text-center hover:shadow-md transition-shadow">
-          <div class="w-16 h-16 bg-blue-900 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-md shadow-blue-900/20">
-            <span class="text-white font-black text-lg">BRI</span>
-          </div>
-          <h3 class="font-bold text-gray-900 mb-1">BRI</h3>
-          <p class="text-xs text-gray-600 font-medium mb-1">a/n Andrian Kristianto</p>
-          <p class="text-blue-700 font-mono font-bold text-sm bg-blue-50 border border-blue-200 rounded-lg py-2 px-3 select-all mb-2">013301035583507</p>
-          <button type="button" onclick="copyText('013301035583507', this)" class="text-xs font-semibold text-blue-600 hover:text-blue-800 underline">Salin Rekening</button>
-        </div>
-
-        <!-- SeaBank -->
-        <div class="bg-white rounded-2xl p-6 border border-gray-200 shadow-sm text-center hover:shadow-md transition-shadow">
-          <div class="w-16 h-16 bg-teal-600 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-md shadow-teal-600/20">
-            <span class="text-white font-black text-xs leading-tight">SEA<br>BANK</span>
-          </div>
-          <h3 class="font-bold text-gray-900 mb-1">SeaBank</h3>
-          <p class="text-blue-700 font-mono font-bold text-sm bg-blue-50 border border-blue-200 rounded-lg py-2 px-3 select-all mb-2">901770536382</p>
-          <button type="button" onclick="copyText('901770536382', this)" class="text-xs font-semibold text-blue-600 hover:text-blue-800 underline">Salin Rekening</button>
-        </div>
-      </div>
-
-      <div class="text-center mt-8 fade-up">
-        <div class="inline-flex items-center gap-2.5 bg-green-50 border border-green-300 rounded-full px-5 py-2.5 text-green-800 font-medium text-sm shadow-sm">
-          <span class="w-5 h-5 rounded-full bg-green-600 text-white flex items-center justify-center flex-shrink-0">
-            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-          </span>
-          Setelah transfer, kirim bukti pembayaran via WhatsApp untuk konfirmasi
         </div>
       </div>
     </div>
@@ -1233,7 +1156,7 @@
   <!-- ===== FOOTER ===== -->
   <footer class="bg-gray-900 text-gray-400 py-12">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8 mb-8">
+      <div class="grid sm:grid-cols-2 gap-8 mb-8">
         <div>
           <div class="flex items-center gap-2 mb-4">
             <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-500 to-cyan-400 flex items-center justify-center">
@@ -1249,15 +1172,6 @@
           <div class="space-y-2 text-sm">
             <p>📱 WhatsApp: <a href="https://wa.me/6285122299921" class="text-blue-400 hover:underline">085122299921</a></p>
             <p>🕐 Respon: 08.00 - 21.00 WIB</p>
-          </div>
-        </div>
-
-        <div>
-          <h4 class="font-bold text-white mb-4 text-sm">Pembayaran</h4>
-          <div class="space-y-2 text-sm">
-            <p>💳 DANA: 085122299921</p>
-            <p>🏦 BRI: 013301035583507</p>
-            <p>🏦 SeaBank: 901770536382</p>
           </div>
         </div>
       </div>
@@ -1387,19 +1301,14 @@
       if (e.key === 'ArrowRight') navigateLightbox(1);
     });
 
-    // Order Form & Unique Code Logic
+    // Order Form & Komerce Payment Gateway Logic (Sandbox Mode)
     const MODEL_PRICES = {
       '4 Nozzle': 365000,
       '6 Nozzle': 475000
     };
-    const uniqueCode = Math.floor(Math.random() * 899) + 101; // 101 - 999
-    let currentTotalAmount = MODEL_PRICES['4 Nozzle'] + uniqueCode;
-
-    const PAYMENT_ACCOUNTS = {
-      'DANA': { name: 'DANA', number: '085122299921', owner: 'E-Wallet DANA' },
-      'BRI': { name: 'Bank BRI', number: '013301035583507', owner: 'a/n Andrian Kristianto' },
-      'SeaBank': { name: 'SeaBank', number: '901770536382', owner: 'Rekening SeaBank' }
-    };
+    let currentTotalAmount = MODEL_PRICES['4 Nozzle'];
+    let paymentMethodsList = [];
+    let activePaymentId = '';
 
     function formatRupiah(num) {
       return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
@@ -1426,7 +1335,7 @@
       const qty = parseInt(document.getElementById('ord-qty').value) || 1;
       const itemSubtotal = unitPrice * qty;
       const shippingCost = selectedShippingRate ? selectedShippingRate.cost : 0;
-      currentTotalAmount = itemSubtotal + shippingCost + uniqueCode;
+      currentTotalAmount = itemSubtotal + shippingCost;
 
       const totalGrams = qty * 500;
       const courierKg = Math.ceil(totalGrams / 1000);
@@ -1448,7 +1357,6 @@
         ongkirEl.className = 'text-xs font-semibold text-amber-700 bg-amber-100 px-2.5 py-0.5 rounded text-right';
       }
 
-      document.getElementById('sum-unique').textContent = uniqueCode;
       document.getElementById('sum-total').textContent = formatRupiah(currentTotalAmount);
     }
 
@@ -1680,7 +1588,102 @@
       return (el && el.selectedIndex > 0) ? el.options[el.selectedIndex].text : '';
     }
 
-    function submitOrder() {
+    async function fetchPaymentJson(query, options = {}) {
+      const candidates = (window.location.protocol === 'http:' || window.location.protocol === 'https:')
+        ? [`api/payment.php?${query}`, `http://localhost/flushing-machine-epson/api/payment.php?${query}`]
+        : [`http://localhost/flushing-machine-epson/api/payment.php?${query}`];
+      let lastErr = null;
+      for (const url of [...new Set(candidates)]) {
+        try {
+          const res = await fetch(url, options);
+          const text = await res.text();
+          return JSON.parse(text);
+        } catch (err) {
+          lastErr = err;
+        }
+      }
+      throw lastErr || new Error('Gagal terhubung ke API pembayaran lokal (Laragon).');
+    }
+
+    async function loadPaymentMethods() {
+      const statusEl = document.getElementById('payment-methods-status');
+      const gridEl = document.getElementById('payment-methods-grid');
+      try {
+        const json = await fetchPaymentJson('action=methods');
+        if (!json.ok || !Array.isArray(json.data) || json.data.length === 0) {
+          throw new Error(json.message || 'Metode pembayaran kosong');
+        }
+        // Prioritaskan QRIS & bank populer di urutan awal
+        const priority = { 'QRIS': 1, 'BCA': 2, 'BRI': 3, 'MANDIRI': 4, 'BNI': 5, 'PERMATA': 6, 'BSI': 7, 'CIMB': 8, 'DANAMON': 9 };
+        paymentMethodsList = [...json.data].sort((a, b) => {
+          const ka = a.payment_type === 'qris' ? 'QRIS' : (a.bank_code || '');
+          const kb = b.payment_type === 'qris' ? 'QRIS' : (b.bank_code || '');
+          return (priority[ka] || 99) - (priority[kb] || 99);
+        });
+
+        statusEl.classList.add('hidden');
+        gridEl.innerHTML = paymentMethodsList.map((m, idx) => {
+          const isQris = m.payment_type === 'qris';
+          const apiType = isQris ? 'qris' : 'bank_transfer';
+          const code = isQris ? 'QRIS' : (m.bank_code || '');
+          const label = isQris ? 'QRIS (Semua E-Wallet)' : (m.display_name || code);
+          const subLabel = isQris ? 'Instant Scan QR' : `Virtual Account ${code}`;
+          const checkedAttr = idx === 0 ? 'checked' : '';
+          return `
+            <label class="payment-option cursor-pointer">
+              <input type="radio" name="payment" value="${escapeHtml(code)}" data-type="${escapeHtml(apiType)}" data-label="${escapeHtml(label)}" class="hidden peer" ${checkedAttr} />
+              <div class="peer-checked:border-blue-600 peer-checked:bg-blue-50 peer-checked:shadow-md border-2 border-gray-200 rounded-xl p-3 flex flex-col items-center justify-center text-center transition hover:border-gray-400 h-full min-h-[86px]">
+                <img src="${escapeHtml(m.logo_url || '')}" alt="${escapeHtml(label)}" class="h-7 w-auto object-contain mb-2" loading="lazy" />
+                <p class="text-[11px] font-medium text-gray-600 leading-tight">${escapeHtml(subLabel)}</p>
+              </div>
+            </label>
+          `;
+        }).join('');
+      } catch (err) {
+        statusEl.textContent = 'Gagal memuat metode pembayaran Payment API. Pastikan membuka via http://localhost/flushing-machine-epson/';
+        statusEl.className = 'rounded-xl p-3 text-xs bg-red-50 border border-red-200 text-red-700 font-medium mb-2';
+      }
+    }
+
+    function updateStatusBadge(statusText) {
+      const badge = document.getElementById('inv-status-badge');
+      const upper = String(statusText || 'PENDING').toUpperCase();
+      badge.textContent = upper;
+      if (upper === 'PAID' || upper === 'SETTLED' || upper === 'SUCCESS') {
+        badge.className = 'bg-green-100 text-green-800 border border-green-300 text-[11px] font-bold px-2.5 py-0.5 rounded-full';
+      } else if (upper === 'EXPIRED' || upper === 'FAILED') {
+        badge.className = 'bg-red-100 text-red-800 border border-red-300 text-[11px] font-bold px-2.5 py-0.5 rounded-full';
+      } else {
+        badge.className = 'bg-amber-100 text-amber-800 border border-amber-300 text-[11px] font-bold px-2.5 py-0.5 rounded-full';
+      }
+    }
+
+    async function checkPaymentStatus() {
+      if (!activePaymentId) return;
+      const btn = document.getElementById('btn-check-status');
+      const noteEl = document.getElementById('inv-status-note');
+      btn.disabled = true;
+      btn.textContent = 'Mengecek status...';
+      noteEl.classList.add('hidden');
+      try {
+        const json = await fetchPaymentJson(`action=status&payment_id=${encodeURIComponent(activePaymentId)}`);
+        if (!json.ok || !json.data) throw new Error(json.message || 'Gagal cek status');
+        const st = json.data.status || 'PENDING';
+        updateStatusBadge(st);
+        noteEl.textContent = `Status terbaru: ${st}${json.data.paid_at ? ' • Dibayar: ' + json.data.paid_at : ''}`;
+        noteEl.className = 'text-center text-xs mb-4 font-semibold text-blue-700';
+        noteEl.classList.remove('hidden');
+      } catch (err) {
+        noteEl.textContent = err.message || 'Gagal mengecek status pembayaran.';
+        noteEl.className = 'text-center text-xs mb-4 font-semibold text-red-600';
+        noteEl.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '🔄 Cek Status Pembayaran';
+      }
+    }
+
+    async function submitOrder() {
       const model = getSelectedModel();
       const unitPrice = MODEL_PRICES[model] || 365000;
       const qty = parseInt(document.getElementById('ord-qty').value) || 1;
@@ -1698,8 +1701,8 @@
       const subName = getSelectedText('addr-subdistrict');
 
       const paymentEl = document.querySelector('input[name="payment"]:checked');
-      const paymentMethod = paymentEl ? paymentEl.value : 'DANA';
       const errBox = document.getElementById('form-error');
+      const submitBtn = document.getElementById('btn-submit');
 
       if (!name || !phone || !provName || !cityName || !distName || !subId || !detailAddress) {
         errBox.textContent = 'Mohon lengkapi Nama, WhatsApp, Provinsi, Kab/Kota, Kecamatan, Desa/Kelurahan, dan Detail Alamat terlebih dahulu.';
@@ -1711,56 +1714,103 @@
         errBox.classList.remove('hidden');
         return;
       }
+      if (!paymentEl) {
+        errBox.textContent = 'Mohon pilih metode pembayaran terlebih dahulu.';
+        errBox.classList.remove('hidden');
+        return;
+      }
       errBox.classList.add('hidden');
 
       const shippingCost = selectedShippingRate.cost;
-      currentTotalAmount = itemSubtotal + shippingCost + uniqueCode;
+      currentTotalAmount = itemSubtotal + shippingCost;
       const fullAddress = `${detailAddress}, Kel/Desa ${subName}, Kec. ${distName}, ${cityName}, ${provName}`;
+      const courierLabel = `${selectedShippingRate.name} ${selectedShippingRate.service}`;
 
-      const account = PAYMENT_ACCOUNTS[paymentMethod];
+      const paymentType = paymentEl.getAttribute('data-type') || 'bank_transfer';
+      const channelCode = paymentEl.value;
+      const methodLabel = paymentEl.getAttribute('data-label') || channelCode;
+
       const now = new Date();
       const pad = (n) => n.toString().padStart(2, '0');
-      const invNo = `INV-${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}-${uniqueCode}`;
+      const randSuffix = Math.floor(Math.random() * 899) + 101;
+      const invNo = `INV-${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}-${pad(now.getHours())}${pad(now.getMinutes())}${randSuffix}`;
 
-      document.getElementById('inv-number').textContent = invNo;
-      document.getElementById('inv-total-display').textContent = 'Rp ' + formatRupiah(currentTotalAmount);
-      document.getElementById('inv-breakdown-display').textContent =
-        `Harga Item Rp ${formatRupiah(itemSubtotal)} + Ongkir Rp ${formatRupiah(shippingCost)} + Kode Unik Rp ${uniqueCode}`;
-      document.getElementById('inv-bank-name').textContent = account.name;
-      document.getElementById('inv-bank-owner').textContent = account.owner;
-      document.getElementById('inv-bank-number').textContent = account.number;
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Membuat Tagihan Pembayaran...';
 
-      const courierSummary = `${selectedShippingRate.name} ${selectedShippingRate.service} (Rp ${formatRupiah(shippingCost)})`;
-      document.getElementById('inv-cust-name').textContent = name;
-      document.getElementById('inv-cust-phone').textContent = phone;
-      document.getElementById('inv-cust-address').textContent = fullAddress;
-      document.getElementById('inv-cust-qty').textContent = `${qty}x Flushing Machine Epson — Tipe ${model}`;
-      document.getElementById('inv-cust-courier').textContent = courierSummary;
+      try {
+        const json = await fetchPaymentJson('action=create', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            order_id: invNo,
+            model,
+            qty,
+            shipping_cost: shippingCost,
+            courier_label: courierLabel,
+            payment_type: paymentType,
+            channel_code: channelCode,
+            customer_name: name,
+            customer_phone: phone
+          })
+        });
+        if (!json.ok || !json.data) {
+          throw new Error(json.message || 'Gagal membuat transaksi pembayaran.');
+        }
 
-      const waMsg = [
-        `Halo Admin, saya sudah membuat pesanan dengan detail berikut:`,
-        ``,
-        `*No. Invoice:* ${invNo}`,
-        `*Produk:* Flushing Machine Print Head Epson - Tipe ${model} (${qty}x)`,
-        `*Harga Item:* Rp ${formatRupiah(itemSubtotal)}`,
-        `*Ongkir (${selectedShippingRate.name} ${selectedShippingRate.service}):* Rp ${formatRupiah(shippingCost)}`,
-        `*Kode Unik:* Rp ${uniqueCode}`,
-        `*Total Bayar:* Rp ${formatRupiah(currentTotalAmount)}`,
-        `*Metode Bayar:* ${account.name} (${account.number})`,
-        ``,
-        `*Alamat Pengiriman:*`,
-        `Nama: ${name}`,
-        `No. WA: ${phone}`,
-        `Alamat: ${fullAddress}`,
-        ``,
-        `Berikut saya lampirkan bukti transfernya. Terima kasih.`
-      ].join('\n');
+        const p = json.data;
+        activePaymentId = p.payment_id || '';
+        document.getElementById('inv-number').textContent = p.order_id || invNo;
+        document.getElementById('inv-payment-id').textContent = activePaymentId || '-';
+        updateStatusBadge(p.status || 'PENDING');
 
-      document.getElementById('inv-wa-link').href = `https://wa.me/6285122299921?text=${encodeURIComponent(waMsg)}`;
+        document.getElementById('inv-total-display').textContent = 'Rp ' + formatRupiah(p.amount || currentTotalAmount);
+        document.getElementById('inv-expired-display').textContent = p.expired_at
+          ? `Batas waktu bayar: ${new Date(p.expired_at).toLocaleString('id-ID')}`
+          : '';
 
-      document.getElementById('orderForm').classList.add('hidden');
-      document.getElementById('order-invoice').classList.remove('hidden');
-      document.getElementById('order-form').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        const vaBox = document.getElementById('inv-va-box');
+        const qrisBox = document.getElementById('inv-qris-box');
+        if (paymentType === 'qris') {
+          vaBox.classList.add('hidden');
+          qrisBox.classList.remove('hidden');
+          const qrVal = p.qr_string || p.payment_url || invNo;
+          document.getElementById('inv-qris-img').src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(qrVal)}`;
+          document.getElementById('inv-qris-string').textContent = qrVal;
+        } else {
+          qrisBox.classList.add('hidden');
+          vaBox.classList.remove('hidden');
+          document.getElementById('inv-bank-name').textContent = p.bank_name ? `${p.bank_name} (${p.bank_code || channelCode})` : methodLabel;
+          document.getElementById('inv-bank-owner').textContent = 'Virtual Account Komerce (Otomatis)';
+          document.getElementById('inv-bank-number').textContent = p.va_number || '-';
+        }
+
+        const payUrlEl = document.getElementById('inv-payment-url');
+        if (p.payment_url) {
+          payUrlEl.href = p.payment_url;
+          payUrlEl.classList.remove('hidden');
+        } else {
+          payUrlEl.classList.add('hidden');
+        }
+        document.getElementById('inv-status-note').classList.add('hidden');
+
+        const courierSummary = `${courierLabel} (Rp ${formatRupiah(shippingCost)})`;
+        document.getElementById('inv-cust-name').textContent = name;
+        document.getElementById('inv-cust-phone').textContent = phone;
+        document.getElementById('inv-cust-address').textContent = fullAddress;
+        document.getElementById('inv-cust-qty').textContent = `${qty}x Flushing Machine Epson — Tipe ${model}`;
+        document.getElementById('inv-cust-courier').textContent = courierSummary;
+
+        document.getElementById('orderForm').classList.add('hidden');
+        document.getElementById('order-invoice').classList.remove('hidden');
+        document.getElementById('order-form').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } catch (err) {
+        errBox.textContent = err.message || 'Terjadi kesalahan saat membuat pembayaran.';
+        errBox.classList.remove('hidden');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'BUAT PESANAN';
+      }
     }
 
     function editOrder() {
@@ -1787,9 +1837,10 @@
       });
     }
 
-    // Initialize unique code & provinces on load
+    // Initialize summary, provinces, and payment methods on load
     updateOrderSummary();
     loadProvinces();
+    loadPaymentMethods();
   </script>
 
 </body>
